@@ -1,0 +1,14 @@
+{
+  "name": "pratik-patil-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pratik Patil's production portfolio homepage",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/serve.mjs"
+  }
+}
