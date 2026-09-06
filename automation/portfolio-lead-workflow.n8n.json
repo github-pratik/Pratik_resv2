@@ -1,0 +1,187 @@
+{
+  "name": "Portfolio — Consent-Based Lead Capture",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "portfolio-lead",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://pratikportfolio.vercel.app"
+        }
+      },
+      "id": "9fc48cf7-e505-467b-b7ff-200d9eae87c4",
+      "name": "Portfolio Form",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [-820, 0],
+      "webhookId": "portfolio-lead"
+    },
+    {
+      "parameters": {
+        "jsCode": "const source = $json.body ?? $json;\nconst clean = (value, limit = 1000) => String(value ?? '').trim().slice(0, limit);\nconst htmlEntities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '\"': '&quot;', \"'\": '&#39;' };\nconst escapeHtml = (value) => clean(value).replace(/[&<>\"']/g, (char) => htmlEntities[char]);\nconst email = clean(source.email, 160).toLowerCase();\nconst linkedinUrl = clean(source.linkedinUrl, 240);\nconst name = clean(source.name, 100);\nconst intent = clean(source.intent, 100);\nconst consent = source.consent === true;\nconst emailValid = !email || /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email);\nlet linkedinValid = true;\nif (linkedinUrl) {\n  try {\n    const url = new URL(linkedinUrl);\n    linkedinValid = /(^|\\.)linkedin\\.com$/i.test(url.hostname) && url.pathname.startsWith('/in/');\n  } catch { linkedinValid = false; }\n}\nconst botTrap = Boolean(clean(source.website, 120));\nconst tooFast = Number(source.timeToSubmitMs || 0) > 0 && Number(source.timeToSubmitMs) < 800;\nconst errors = [];\nif (!name) errors.push('name_required');\nif (!intent) errors.push('intent_required');\nif (!email && !linkedinUrl) errors.push('contact_required');\nif (!emailValid) errors.push('email_invalid');\nif (!linkedinValid) errors.push('linkedin_invalid');\nif (!consent) errors.push('consent_required');\nif (botTrap || tooFast) errors.push('spam_suspected');\nconst leadId = `lead-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;\nconst submittedAt = new Date().toISOString();\nconst lead = {\n  leadId, submittedAt, name,\n  company: clean(source.company, 120), email, linkedinUrl, intent,\n  message: clean(source.message, 1000), consent,\n  sourcePage: clean(source.sourcePage, 500), referrer: clean(source.referrer, 500),\n  campaignSource: clean(source.campaign?.source, 120),\n  campaignMedium: clean(source.campaign?.medium, 120),\n  campaignName: clean(source.campaign?.campaign, 120),\n  status: 'New', valid: errors.length === 0, errors\n};\nlead.safe = Object.fromEntries(Object.entries(lead).filter(([, value]) => typeof value === 'string').map(([key, value]) => [key, escapeHtml(value)]));\nreturn [{ json: lead }];"
+      },
+      "id": "c8ad2691-3150-4dc2-93bb-188006a64a17",
+      "name": "Validate & Format",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [-580, 0]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 2 },
+          "conditions": [{ "id": "fbb2804e-f9b0-4d4a-a86c-d1cbf87c4247", "leftValue": "={{ $json.valid }}", "rightValue": true, "operator": { "type": "boolean", "operation": "true", "singleValue": true } }],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "667029ce-9c7a-4dc3-a743-b15f7397e36b",
+      "name": "Valid introduction?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [-340, 0]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, leadId: $json.leadId, message: 'Introduction received' } }}",
+        "options": { "responseCode": 202 }
+      },
+      "id": "1106dc04-c5df-43d1-9276-a546412491ba",
+      "name": "Respond Accepted",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [-80, -220]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, errors: $json.errors } }}",
+        "options": { "responseCode": 400 }
+      },
+      "id": "52095475-c148-40cc-9664-4962b9f08387",
+      "name": "Respond Rejected",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [-80, 240]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": { "__rl": true, "value": "REPLACE_WITH_GOOGLE_SHEET_ID", "mode": "id" },
+        "sheetName": { "__rl": true, "value": "Leads", "mode": "name" },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Received At": "={{ $json.submittedAt }}",
+            "Lead ID": "={{ $json.leadId }}",
+            "Name": "={{ $json.name }}",
+            "Company": "={{ $json.company }}",
+            "Email": "={{ $json.email }}",
+            "LinkedIn": "={{ $json.linkedinUrl }}",
+            "Intent": "={{ $json.intent }}",
+            "Message": "={{ $json.message }}",
+            "Source": "={{ $json.sourcePage }}",
+            "Referrer": "={{ $json.referrer }}",
+            "Campaign": "={{ [$json.campaignSource, $json.campaignMedium, $json.campaignName].filter(Boolean).join(' / ') }}",
+            "Consent": "={{ $json.consent }}",
+            "Status": "={{ $json.status }}"
+          },
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "ce932e17-39e2-4432-b7b8-c773dadf9acf",
+      "name": "Save to Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [180, -100],
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "resource": "databasePage",
+        "operation": "create",
+        "databaseId": { "__rl": true, "value": "REPLACE_WITH_NOTION_DATABASE_ID", "mode": "id" },
+        "title": "={{ $json.name + ' — ' + $json.intent }}",
+        "options": {}
+      },
+      "id": "c6628af6-b3fc-44b2-b96b-ca34eff2e762",
+      "name": "Save to Notion",
+      "type": "n8n-nodes-base.notion",
+      "typeVersion": 2.2,
+      "position": [180, 20],
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "sendTo": "p.pshpatil@gmail.com",
+        "subject": "={{ 'New portfolio introduction — ' + $json.name + ' / ' + $json.intent }}",
+        "emailType": "html",
+        "message": "=<h2>New portfolio introduction</h2><p><strong>Name:</strong> {{ $json.safe.name }}</p><p><strong>Company:</strong> {{ $json.safe.company || '—' }}</p><p><strong>Email:</strong> {{ $json.safe.email || '—' }}</p><p><strong>LinkedIn:</strong> {{ $json.safe.linkedinUrl || '—' }}</p><p><strong>Intent:</strong> {{ $json.safe.intent }}</p><p><strong>Message:</strong><br>{{ $json.safe.message || 'No message provided.' }}</p><hr><p>Lead ID: {{ $json.leadId }}<br>Received: {{ $json.submittedAt }}</p>",
+        "options": { "senderName": "Pratik Portfolio" }
+      },
+      "id": "83ea0538-29c5-4f21-83bf-7f0d5fa26368",
+      "name": "Notify Pratik",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [180, 140],
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "leftValue": "", "typeValidation": "strict", "version": 2 },
+          "conditions": [{ "id": "ca159277-192f-4107-ad7e-c43be95f4c00", "leftValue": "={{ $json.email }}", "rightValue": "", "operator": { "type": "string", "operation": "notEmpty", "singleValue": true } }],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b690f8f4-2374-4366-bccc-3379b9783b44",
+      "name": "Email provided?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [180, 260]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.email }}",
+        "subject": "Thanks for reaching out — Pratik Patil",
+        "emailType": "html",
+        "message": "=<p>Hi {{ $json.safe.name }},</p><p>Thanks for introducing yourself through my portfolio. I received your note about <strong>{{ $json.safe.intent }}</strong> and will review it personally.</p><p>In the meantime, you can see my work on <a href=\"https://github.com/github-pratik\">GitHub</a> or connect with me on <a href=\"https://www.linkedin.com/in/pshpatil/\">LinkedIn</a>.</p><p>Best,<br>Pratik Patil</p><hr><p style=\"color:#6f7580;font-size:12px\">This is a one-time confirmation for the introduction you submitted. It does not subscribe you to a mailing list.</p>",
+        "options": { "senderName": "Pratik Patil", "replyTo": "p.pshpatil@gmail.com" }
+      },
+      "id": "3b5c96da-a6e5-48aa-9524-c75f75667b63",
+      "name": "Confirm to Visitor",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [440, 260],
+      "disabled": true
+    }
+  ],
+  "connections": {
+    "Portfolio Form": { "main": [[{ "node": "Validate & Format", "type": "main", "index": 0 }]] },
+    "Validate & Format": { "main": [[{ "node": "Valid introduction?", "type": "main", "index": 0 }]] },
+    "Valid introduction?": {
+      "main": [
+        [
+          { "node": "Respond Accepted", "type": "main", "index": 0 },
+          { "node": "Save to Google Sheets", "type": "main", "index": 0 },
+          { "node": "Save to Notion", "type": "main", "index": 0 },
+          { "node": "Notify Pratik", "type": "main", "index": 0 },
+          { "node": "Email provided?", "type": "main", "index": 0 }
+        ],
+        [{ "node": "Respond Rejected", "type": "main", "index": 0 }]
+      ]
+    },
+    "Email provided?": { "main": [[{ "node": "Confirm to Visitor", "type": "main", "index": 0 }], []] }
+  },
+  "pinData": {},
+  "settings": { "executionOrder": "v1" },
+  "active": false,
+  "tags": []
+}

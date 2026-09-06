@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pratik Patil — Software Developer</title>
+  <meta name="description" content="Pratik Patil is a software developer and M.S. Computer Science student building full-stack, cloud, LLM, and applied machine-learning systems." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Instrument+Sans:wdth,wght@75..100,400..700&amp;display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #f4f1ea;
+      --muted: #9ea4af;
+      --muted-2: #6f7580;
+      --canvas: #101216;
+      --panel: #171a20;
+      --panel-2: #1d2129;
+      --line: rgba(244, 241, 234, .12);
+      --line-strong: rgba(244, 241, 234, .22);
+      --lime: #c8ff3d;
+      --amber: #ffb547;
+      --sky: #7dd3fc;
+      --red: #ff6b6b;
+      --sans: "Satoshi", "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .28);
+    }
+
+    [data-theme="light"] {
+      color-scheme: light;
+      --ink: #17191d;
+      --muted: #68707b;
+      --muted-2: #8b929c;
+      --canvas: #f4f1ea;
+      --panel: #fffdf8;
+      --panel-2: #ebe7de;
+      --line: rgba(23, 25, 29, .12);
+      --line-strong: rgba(23, 25, 29, .24);
+      --shadow: 0 24px 70px rgba(40, 34, 20, .12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 85% 9%, rgba(200, 255, 61, .08), transparent 23rem),
+        radial-gradient(circle at 4% 35%, rgba(125, 211, 252, .05), transparent 26rem),
+        var(--canvas);
+      font-family: var(--sans);
+      transition: color .25s ease, background .25s ease;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .shell { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    .mono { font-family: var(--mono); }
+    .eyebrow {
+      color: var(--lime);
+      font: 500 11px/1.2 var(--mono);
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+    .muted { color: var(--muted); }
+
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      min-height: 76px; border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; gap: 12px; align-items: center; font-weight: 700; letter-spacing: -.02em; }
+    .brand-mark {
+      display: grid; place-items: center; width: 34px; height: 34px;
+      border: 1px solid var(--lime); color: var(--lime); font: 600 12px var(--mono);
+      box-shadow: 0 0 0 4px rgba(200,255,61,.06);
+    }
+    .nav-right { display: flex; align-items: center; gap: 28px; }
+    .nav-links { display: flex; gap: 22px; color: var(--muted); font-size: 13px; }
+    .nav-links a:hover { color: var(--ink); }
+    .status {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 11px;
+      border: 1px solid rgba(200, 255, 61, .3); color: var(--lime);
+      background: rgba(200,255,61,.06); font: 500 10px var(--mono); letter-spacing: .08em;
+    }
+    .status::before { content: ""; width: 6px; height: 6px; background: var(--lime); border-radius: 50%; box-shadow: 0 0 0 4px rgba(200,255,61,.12); }
+    .theme-btn {
+      display: grid; place-items: center; width: 34px; height: 34px; padding: 0;
+      border: 1px solid var(--line-strong); color: var(--ink); background: transparent; cursor: pointer;
+    }
+    .theme-btn:hover { border-color: var(--lime); color: var(--lime); }
+
+    .hero { display: grid; grid-template-columns: .93fr 1.07fr; gap: 70px; align-items: center; padding: 104px 0 88px; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { max-width: 660px; margin-top: 20px; font-size: clamp(49px, 7vw, 88px); line-height: .94; letter-spacing: -.075em; font-weight: 700; }
+    .hero-copy { max-width: 540px; margin-top: 25px; color: var(--muted); font-size: 18px; line-height: 1.5; }
+    .hero-copy em { color: var(--ink); font-style: normal; }
+    .actions { display: flex; gap: 12px; margin-top: 34px; }
+    .button { display: inline-flex; align-items: center; gap: 10px; padding: 13px 16px; border: 1px solid var(--line-strong); font-size: 13px; font-weight: 600; }
+    .button.primary { background: var(--lime); color: #101216; border-color: var(--lime); }
+    .button.secondary:hover { border-color: var(--lime); color: var(--lime); }
+    .button .arrow { font-size: 17px; line-height: 0; }
+
+    .workflow {
+      position: relative; min-height: 430px; padding: 18px; overflow: hidden;
+      border: 1px solid var(--line-strong); background: var(--panel); box-shadow: var(--shadow);
+    }
+    .workflow::before {
+      content: ""; position: absolute; inset: 0; opacity: .34; pointer-events: none;
+      background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .workflow-top { position: relative; display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+    .workflow-title { font: 500 11px var(--mono); letter-spacing: .1em; }
+    .workflow-controls { display: flex; align-items: center; gap: 12px; }
+    .run-btn { padding: 6px 9px; color: var(--lime); border: 1px solid rgba(200,255,61,.35); background: rgba(200,255,61,.06); cursor: pointer; font: 500 9px var(--mono); letter-spacing: .08em; }
+    .run-btn:hover:not(:disabled) { color: #101216; background: var(--lime); }
+    .run-btn:disabled { cursor: wait; opacity: .62; }
+    .running { color: var(--lime); font: 500 10px var(--mono); letter-spacing: .1em; }
+    .running::before { content: "●"; margin-right: 6px; }
+    .workflow-body { position: relative; min-height: 340px; }
+    .connector { position: absolute; height: 1px; transform-origin: left center; background: var(--line-strong); }
+    .connector::after { content: ""; position: absolute; right: 0; top: -2px; width: 5px; height: 5px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 4px rgba(200,255,61,.12); }
+    .c1 { left: 22%; top: 104px; width: 16%; }
+    .c2 { left: 56%; top: 104px; width: 16%; }
+    .c3 { left: 39%; top: 207px; width: 17%; transform: rotate(90deg); }
+    .c4 { left: 72%; top: 207px; width: 17%; transform: rotate(90deg); }
+    .node {
+      position: absolute; width: 150px; min-height: 88px; padding: 12px;
+      border: 1px solid var(--line-strong); background: color-mix(in srgb, var(--panel-2) 92%, transparent); backdrop-filter: blur(5px);
+    }
+    .node.active { border-color: rgba(200,255,61,.7); box-shadow: 0 0 0 1px rgba(200,255,61,.14), 0 0 30px rgba(200,255,61,.08); }
+    .node.completed { border-color: rgba(200,255,61,.36); }
+    .node.completed .dot { background: var(--lime) !important; }
+    .node.n1 { left: 3%; top: 60px; }
+    .node.n2 { left: 37%; top: 60px; }
+    .node.n3 { left: 70%; top: 60px; }
+    .node.n4 { left: 37%; top: 230px; }
+    .node.n5 { left: 70%; top: 230px; }
+    .node-label { display: flex; justify-content: space-between; color: var(--muted); font: 500 9px var(--mono); text-transform: uppercase; letter-spacing: .07em; }
+    .node-label .dot { width: 5px; height: 5px; margin-top: 2px; border-radius: 50%; background: var(--lime); }
+    .node-label .dot.blue { background: var(--sky); }
+    .node-label .dot.amber { background: var(--amber); }
+    .node h3 { margin-top: 12px; font-size: 15px; letter-spacing: -.03em; }
+    .node p { margin-top: 5px; color: var(--muted); font: 10px/1.35 var(--mono); }
+    .run-log { position: absolute; left: 3%; bottom: 6px; color: var(--muted-2); font: 10px var(--mono); }
+    .run-log span { color: var(--lime); }
+    .pulse { animation: pulse 2.6s ease-in-out infinite; }
+    @keyframes pulse { 0%,100% { opacity: .7; } 50% { opacity: 1; } }
+
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .metric { padding: 24px 20px; border-right: 1px solid var(--line); }
+    .metric:last-child { border-right: 0; }
+    .metric b { display: block; font-size: 29px; letter-spacing: -.06em; }
+    .metric span { display: block; margin-top: 6px; color: var(--muted); font: 10px var(--mono); text-transform: uppercase; letter-spacing: .08em; }
+
+    .section { padding: 100px 0; }
+    .section-head { display: flex; justify-content: space-between; gap: 20px; align-items: end; margin-bottom: 28px; }
+    h2 { margin-top: 13px; max-width: 640px; font-size: clamp(32px, 4vw, 54px); line-height: 1; letter-spacing: -.065em; }
+    .section-note { max-width: 260px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+    .capabilities { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+    .capability { min-height: 230px; padding: 23px 22px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .capability:not(:first-child) { padding-left: 22px; }
+    .cap-num { color: var(--lime); font: 11px var(--mono); }
+    .capability h3 { margin-top: 47px; font-size: 21px; letter-spacing: -.045em; }
+    .capability p { margin-top: 10px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+    .capability .tag { display: inline-block; margin-top: 18px; color: var(--muted-2); font: 10px var(--mono); }
+
+    .systems { display: grid; gap: 12px; }
+    .system { display: grid; grid-template-columns: 1.1fr 1fr 1fr 1fr; gap: 18px; align-items: center; padding: 21px 0; border-top: 1px solid var(--line); }
+    .system:last-child { border-bottom: 1px solid var(--line); }
+    .system-title { font-size: 21px; font-weight: 600; letter-spacing: -.045em; }
+    .system-title small { display: block; margin-bottom: 9px; color: var(--lime); font: 10px var(--mono); letter-spacing: .1em; }
+    .stage { color: var(--muted); font: 12px/1.5 var(--mono); }
+    .stage b { display: block; margin-bottom: 7px; color: var(--ink); font: 500 10px var(--mono); letter-spacing: .1em; }
+    .stage b::before { content: "→ "; color: var(--lime); }
+    .system-title a:hover { color: var(--lime); }
+
+    .profile-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 18px; }
+    .profile-card { padding: 28px; border: 1px solid var(--line); background: var(--panel); }
+    .profile-card h3 { margin-top: 12px; font-size: 25px; letter-spacing: -.05em; }
+    .profile-card > p { margin-top: 12px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+    .fact-row { display: grid; grid-template-columns: 116px 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid var(--line); }
+    .fact-row:first-of-type { margin-top: 24px; }
+    .fact-label { color: var(--lime); font: 500 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .fact-value { color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .fact-value strong { color: var(--ink); font-weight: 600; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 20px; }
+    .chip { padding: 7px 9px; border: 1px solid var(--line); color: var(--muted); font: 10px var(--mono); }
+
+    .career-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; }
+    .role { min-height: 180px; padding: 22px; border: 1px solid var(--line); background: var(--panel); }
+    .role-top { display: flex; justify-content: space-between; gap: 14px; color: var(--muted-2); font: 9px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .role h3 { margin-top: 24px; font-size: 20px; letter-spacing: -.04em; }
+    .role h4 { margin-top: 5px; color: var(--lime); font-size: 12px; font-weight: 500; }
+    .role p { margin-top: 12px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+
+    .multiplier { border: 1px solid var(--line-strong); background: var(--panel); box-shadow: var(--shadow); }
+    .multiplier-top { display: flex; justify-content: space-between; gap: 20px; align-items: center; padding: 18px 22px; border-bottom: 1px solid var(--line); }
+    .multiplier-formula { color: var(--lime); font: 500 11px var(--mono); letter-spacing: .08em; }
+    .multiplier-note { max-width: 520px; color: var(--muted); font-size: 12px; line-height: 1.45; }
+    .mode-grid { display: grid; grid-template-columns: repeat(3,1fr); }
+    .mode { min-height: 215px; padding: 25px; border-right: 1px solid var(--line); }
+    .mode:last-child { border-right: 0; }
+    .mode-num { color: var(--lime); font: 11px var(--mono); }
+    .mode h3 { margin-top: 38px; font-size: 24px; letter-spacing: -.05em; }
+    .mode p { margin-top: 10px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .assistant-layer { display: flex; justify-content: space-between; gap: 24px; align-items: center; padding: 19px 22px; border-top: 1px solid var(--line); background: rgba(200,255,61,.045); }
+    .assistant-layer strong { color: var(--lime); font: 500 10px var(--mono); letter-spacing: .1em; }
+    .assistant-layer span { color: var(--muted); font-size: 12px; line-height: 1.45; }
+
+    .infra-panel { border: 1px solid var(--line-strong); background: var(--panel); overflow: hidden; }
+    .infra-stats { display: grid; grid-template-columns: repeat(4,1fr); border-bottom: 1px solid var(--line); }
+    .infra-stat { padding: 18px 20px; border-right: 1px solid var(--line); }
+    .infra-stat:last-child { border-right: 0; }
+    .infra-stat b { display: block; color: var(--lime); font-size: 22px; letter-spacing: -.04em; }
+    .infra-stat span { display: block; margin-top: 5px; color: var(--muted-2); font: 9px var(--mono); letter-spacing: .07em; text-transform: uppercase; }
+    .infra-map { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--line); }
+    .infra-node { position: relative; min-height: 175px; padding: 23px; background: var(--panel); }
+    .infra-node::after { content: "↘"; position: absolute; right: 16px; top: 14px; color: var(--lime); font: 12px var(--mono); }
+    .infra-node:nth-child(3n)::after, .infra-node:last-child::after { content: "↓"; }
+    .infra-node small { color: var(--muted-2); font: 9px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .infra-node h3 { margin-top: 30px; font-size: 20px; letter-spacing: -.04em; }
+    .infra-node p { margin-top: 8px; color: var(--muted); font: 11px/1.55 var(--mono); }
+
+    .credential-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+    .credential { min-height: 190px; padding: 22px; border: 1px solid var(--line); background: var(--panel); }
+    .credential-top { display: flex; justify-content: space-between; gap: 10px; color: var(--muted-2); font: 9px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .credential-mark { display: grid; place-items: center; width: 31px; height: 31px; margin-top: 24px; border: 1px solid var(--lime); color: var(--lime); font: 600 9px var(--mono); }
+    .credential h3 { margin-top: 14px; font-size: 17px; line-height: 1.25; letter-spacing: -.035em; }
+    .credential p { margin-top: 8px; color: var(--muted); font-size: 12px; line-height: 1.45; }
+
+    .lead-panel { display: grid; grid-template-columns: .85fr 1.15fr; border: 1px solid var(--line-strong); background: var(--panel); box-shadow: var(--shadow); }
+    .lead-explainer { padding: 30px; border-right: 1px solid var(--line); background: linear-gradient(145deg, rgba(200,255,61,.06), transparent 55%); }
+    .lead-explainer h3 { margin-top: 14px; max-width: 390px; font-size: 30px; line-height: 1.05; letter-spacing: -.055em; }
+    .lead-explainer > p { margin-top: 13px; max-width: 410px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+    .lead-flow { display: grid; gap: 0; margin-top: 28px; }
+    .lead-flow-step { position: relative; display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: start; padding: 13px 0; border-top: 1px solid var(--line); }
+    .lead-flow-step::after { content: "↓"; position: absolute; right: 2px; top: 13px; color: var(--lime); font: 11px var(--mono); }
+    .lead-flow-step:last-child::after { content: "✓"; }
+    .lead-flow-step b { display: grid; place-items: center; width: 26px; height: 26px; border: 1px solid var(--line-strong); color: var(--lime); font: 500 9px var(--mono); }
+    .lead-flow-step strong { display: block; font-size: 13px; }
+    .lead-flow-step span { display: block; margin-top: 4px; color: var(--muted-2); font: 9px/1.45 var(--mono); }
+    .lead-form { padding: 30px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; }
+    .field { display: grid; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label, .consent-copy { color: var(--muted); font: 500 9px/1.45 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+    .field input, .field select, .field textarea { width: 100%; min-height: 46px; padding: 12px 13px; border: 1px solid var(--line-strong); border-radius: 0; color: var(--ink); background: var(--canvas); outline: none; font: 13px var(--sans); }
+    .field textarea { min-height: 92px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--lime); box-shadow: 0 0 0 2px rgba(200,255,61,.08); }
+    .field input::placeholder, .field textarea::placeholder { color: var(--muted-2); }
+    .field-hint { color: var(--muted-2); font: 9px/1.45 var(--mono); }
+    .consent { display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: start; margin-top: 18px; }
+    .consent input { width: 16px; height: 16px; margin: 1px 0 0; accent-color: var(--lime); }
+    .consent-copy { letter-spacing: 0; text-transform: none; }
+    .form-footer { display: flex; justify-content: space-between; gap: 15px; align-items: center; margin-top: 20px; }
+    .form-submit { min-width: 150px; cursor: pointer; }
+    .form-submit:disabled { opacity: .6; cursor: wait; }
+    .form-status { color: var(--muted); font: 10px/1.45 var(--mono); }
+    .form-status[data-state="success"] { color: var(--lime); }
+    .form-status[data-state="error"] { color: var(--red); }
+    .privacy-line { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--muted-2); font: 9px/1.55 var(--mono); }
+    .honeypot { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; }
+
+    .byte-guide { --pet-x: 0px; --pet-y: 0px; position: fixed; right: 21px; bottom: 14px; z-index: 70; display: flex; align-items: end; gap: 8px; pointer-events: none; }
+    .byte-bubble { position: relative; width: min(310px, calc(100vw - 190px)); padding: 16px 16px 14px; border: 1px solid rgba(200,255,61,.42); background: color-mix(in srgb, var(--panel) 94%, transparent); box-shadow: 0 20px 55px rgba(0,0,0,.28); backdrop-filter: blur(14px); pointer-events: auto; transform-origin: right bottom; transition: opacity .22s ease, transform .22s ease; }
+    .byte-bubble::after { content: ""; position: absolute; right: -7px; bottom: 24px; width: 12px; height: 12px; border-top: 1px solid rgba(200,255,61,.42); border-right: 1px solid rgba(200,255,61,.42); background: var(--panel); transform: rotate(45deg); }
+    .byte-bubble.is-minimized { opacity: 0; transform: translateY(12px) scale(.94); pointer-events: none; }
+    .byte-label { color: var(--lime); font: 500 9px var(--mono); letter-spacing: .12em; text-transform: uppercase; }
+    .byte-message { min-height: 55px; margin-top: 8px; color: var(--ink); font-size: 13px; line-height: 1.45; }
+    .byte-message.is-speaking { animation: byteText .28s ease both; }
+    .byte-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+    .byte-action, .byte-minimize { border: 0; cursor: pointer; }
+    .byte-action { padding: 8px 10px; color: #101216; background: var(--lime); font: 600 9px var(--mono); letter-spacing: .07em; }
+    .byte-minimize { padding: 5px; color: var(--muted); background: transparent; font: 10px var(--mono); }
+    .byte-minimize:hover { color: var(--ink); }
+    .byte-pet { position: relative; width: 142px; padding: 0; border: 0; background: transparent; cursor: pointer; pointer-events: auto; transform: translate(var(--pet-x), var(--pet-y)); transition: transform .22s ease; filter: drop-shadow(0 18px 24px rgba(0,0,0,.28)); }
+    .byte-pet img { display: block; width: 100%; height: auto; animation: byteFloat 3.4s ease-in-out infinite; transform-origin: 50% 80%; }
+    .byte-pet:hover img, .byte-pet:focus-visible img { animation: byteWave .72s ease-in-out infinite alternate; }
+    .byte-pet.is-booped img { animation: byteBoop .45s ease; }
+    .byte-presence { position: absolute; right: 3px; bottom: 7px; padding: 5px 7px; border: 1px solid rgba(200,255,61,.35); color: var(--lime); background: var(--canvas); font: 500 8px var(--mono); letter-spacing: .08em; }
+    @keyframes byteFloat { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-8px) rotate(1.5deg); } }
+    @keyframes byteWave { from { transform: translateY(-4px) rotate(-3deg) scale(1.01); } to { transform: translateY(-10px) rotate(3deg) scale(1.025); } }
+    @keyframes byteBoop { 0% { transform: scale(1); } 42% { transform: scale(.9) rotate(-5deg); } 72% { transform: scale(1.06) rotate(4deg); } 100% { transform: scale(1); } }
+    @keyframes byteText { from { opacity: .25; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .principles { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+    .principle { padding: 25px; background: var(--panel); }
+    .principle strong { display: block; font-size: 18px; letter-spacing: -.035em; }
+    .principle p { margin-top: 9px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+
+    .tokens { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .token-card { padding: 24px; border: 1px solid var(--line); background: var(--panel); }
+    .token-card h3 { font-size: 14px; letter-spacing: -.02em; }
+    .swatches { display: flex; gap: 8px; margin-top: 22px; }
+    .swatch { flex: 1; min-width: 50px; height: 62px; padding: 8px; display: flex; align-items: end; color: #101216; font: 9px var(--mono); }
+    .swatch.graphite { background: #101216; color: #f4f1ea; }
+    .swatch.warm { background: #f4f1ea; }
+    .swatch.lime { background: #c8ff3d; }
+    .swatch.amber { background: #ffb547; }
+    .swatch.sky { background: #7dd3fc; }
+    .specimen { margin-top: 22px; padding: 18px 0 5px; border-top: 1px solid var(--line); }
+    .specimen .display { font-size: 36px; line-height: .95; letter-spacing: -.07em; }
+    .specimen .technical { margin-top: 15px; color: var(--lime); font: 11px var(--mono); }
+
+    .cta { display: flex; justify-content: space-between; gap: 25px; align-items: end; padding: 38px 0 54px; border-top: 1px solid var(--line); }
+    .cta h2 { max-width: 560px; }
+    .footer { display: flex; justify-content: space-between; padding: 20px 0 30px; color: var(--muted-2); font: 10px var(--mono); border-top: 1px solid var(--line); }
+
+    @media (max-width: 880px) {
+      .status { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 50px; padding-top: 75px; }
+      .workflow { max-width: 650px; }
+      .capabilities { grid-template-columns: repeat(2, 1fr); }
+      .system { grid-template-columns: 1fr 1fr; }
+      .system-title { grid-column: span 2; }
+      .profile-grid { grid-template-columns: 1fr; }
+      .credential-grid { grid-template-columns: repeat(2,1fr); }
+      .lead-panel { grid-template-columns: 1fr; }
+      .lead-explainer { border-right: 0; border-bottom: 1px solid var(--line); }
+    }
+    @media (max-width: 640px) {
+      .shell { width: min(100% - 28px, 560px); }
+      .nav { min-height: 66px; }
+      .nav-links, .status { display: none; }
+      .nav-right { gap: 0; }
+      h1 { font-size: clamp(49px, 15vw, 70px); }
+      .hero { padding: 67px 0 62px; }
+      .hero-copy { font-size: 16px; }
+      .workflow { min-height: 530px; }
+      .workflow-body { min-height: 440px; }
+      .node { width: 135px; }
+      .node.n1 { left: 2%; top: 40px; }
+      .node.n2 { left: 50%; top: 40px; }
+      .node.n3 { left: 2%; top: 205px; }
+      .node.n4 { left: 50%; top: 205px; }
+      .node.n5 { left: 25%; top: 355px; }
+      .c1 { left: 37%; top: 84px; width: 13%; }
+      .c2 { left: 63%; top: 84px; width: 13%; transform: rotate(90deg); }
+      .c3 { left: 37%; top: 248px; width: 13%; transform: rotate(0deg); }
+      .c4 { left: 63%; top: 248px; width: 13%; transform: rotate(90deg); }
+      .metrics { grid-template-columns: repeat(2,1fr); }
+      .metric:nth-child(2) { border-right: 0; }
+      .metric:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .section { padding: 72px 0; }
+      .section-head, .cta { display: block; }
+      .section-note { margin-top: 18px; }
+      .capabilities { grid-template-columns: 1fr; }
+      .capability, .capability:not(:first-child) { min-height: auto; padding: 23px 0; border-right: 0; border-bottom: 1px solid var(--line); }
+      .capability h3 { margin-top: 30px; }
+      .system { grid-template-columns: 1fr; gap: 14px; }
+      .system-title { grid-column: auto; }
+      .tokens, .principles, .career-grid, .mode-grid, .infra-map, .credential-grid { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .lead-explainer, .lead-form { padding: 22px; }
+      .form-footer { display: block; }
+      .form-status { display: block; margin-bottom: 13px; }
+      .mode { min-height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+      .mode:last-child { border-bottom: 0; }
+      .multiplier-top, .assistant-layer { display: block; }
+      .multiplier-note, .assistant-layer span { display: block; margin-top: 9px; }
+      .infra-stats { grid-template-columns: repeat(2,1fr); }
+      .infra-stat:nth-child(2) { border-right: 0; }
+      .infra-stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+      .byte-guide { right: 8px; bottom: 8px; align-items: end; }
+      .byte-pet { width: 104px; }
+      .byte-bubble { position: absolute; right: 91px; bottom: 72px; width: min(270px, calc(100vw - 118px)); }
+      .byte-bubble::after { right: 15px; bottom: -7px; border-top: 0; border-right: 1px solid rgba(200,255,61,.42); border-bottom: 1px solid rgba(200,255,61,.42); }
+      .fact-row { grid-template-columns: 1fr; gap: 6px; }
+      .cta .button { margin-top: 24px; }
+      .footer { display: block; line-height: 1.7; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .byte-pet img, .pulse { animation: none !important; }
+      .byte-pet, .byte-bubble { transition: none; }
+    }
+    @media print { .byte-guide { display: none; } }
+  </style>
+</head>
+<body data-theme="dark">
+  <header class="shell nav">
+    <a class="brand" href="#top" aria-label="Pratik Patil home">
+      <span class="brand-mark">PP</span>
+      <span>PRATIK PATIL <span class="muted">/ SOFTWARE</span></span>
+    </a>
+    <div class="nav-right">
+      <nav class="nav-links" aria-label="Portfolio navigation">
+        <a href="#work">Work</a>
+        <a href="#infrastructure">Infrastructure</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#experience">Experience</a>
+      </nav>
+      <span class="status">OPEN TO SOFTWARE ENGINEERING ROLES</span>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle light and dark theme">☼</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="shell hero">
+      <div>
+        <div class="eyebrow">Software developer / M.S. Computer Science</div>
+        <h1>I build software from interface to intelligence.</h1>
+        <p class="hero-copy">Computer Science graduate student at George Mason University building <em>full-stack applications, Python and AWS systems, and LLM-powered products</em> — with published computer-vision research.</p>
+        <div class="actions">
+          <a class="button primary" href="#work">Explore my work <span class="arrow">↗</span></a>
+          <a class="button secondary" href="https://github.com/github-pratik" target="_blank" rel="noreferrer">GitHub</a>
+          <a class="button secondary" href="https://www.linkedin.com/in/pshpatil/" target="_blank" rel="noreferrer">LinkedIn</a>
+        </div>
+      </div>
+
+      <div class="workflow" aria-label="Software delivery workflow demo">
+        <div class="workflow-top">
+          <div class="workflow-title">LIVE BUILD TRACE / PRODUCT-042</div>
+          <div class="workflow-controls"><button class="run-btn" id="runWorkflow" type="button">RUN DEMO</button><div class="running pulse" id="workflowStatus">READY</div></div>
+        </div>
+        <div class="workflow-body">
+          <div class="connector c1"></div><div class="connector c2"></div><div class="connector c3"></div><div class="connector c4"></div>
+          <article class="node n1" data-step="0">
+            <div class="node-label">01 / DEFINE <span class="dot blue"></span></div>
+            <h3>Product need</h3><p>Users · requirements</p>
+          </article>
+          <article class="node n2" data-step="1">
+            <div class="node-label">02 / INTERFACE <span class="dot"></span></div>
+            <h3>Web experience</h3><p>React · TypeScript</p>
+          </article>
+          <article class="node n3" data-step="2">
+            <div class="node-label">03 / BACKEND <span class="dot"></span></div>
+            <h3>Service logic</h3><p>Python · Java · APIs</p>
+          </article>
+          <article class="node n4" data-step="3">
+            <div class="node-label">04 / INTELLIGENCE <span class="dot amber"></span></div>
+            <h3>AI layer</h3><p>LLMs · RAG · vision</p>
+          </article>
+          <article class="node n5" data-step="4">
+            <div class="node-label">05 / DEPLOY <span class="dot"></span></div>
+            <h3>Cloud ship</h3><p>AWS · Docker · CI/CD</p>
+          </article>
+          <div class="run-log" id="runLog"><span>→</span> Ready to trace a feature from idea to production</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell metrics" aria-label="Profile highlights">
+      <div class="metric"><b>M.S. CS</b><span>George Mason University</span></div>
+      <div class="metric"><b>AWS</b><span>Certified Cloud Practitioner</span></div>
+      <div class="metric"><b>Full stack</b><span>React · Node · Python · Java</span></div>
+      <div class="metric"><b>Published</b><span>Computer vision research</span></div>
+    </section>
+
+    <section class="shell section" id="capabilities">
+      <div class="section-head">
+        <div><div class="eyebrow">Engineering range / 001</div><h2>A software developer across the whole stack.</h2></div>
+        <p class="section-note">Broad enough to connect the layers. Deep enough to debug what breaks between them.</p>
+      </div>
+      <div class="capabilities">
+        <article class="capability"><div class="cap-num">01</div><h3>Software engineering</h3><p>Object-oriented design, data structures, testing, debugging, API contracts, and maintainable delivery.</p><span class="tag">JAVA / PYTHON / TYPESCRIPT / SQL</span></article>
+        <article class="capability"><div class="cap-num">02</div><h3>Full-stack applications</h3><p>Build responsive product interfaces and the backend services, authentication, and data models behind them.</p><span class="tag">REACT / NODE.JS / FASTAPI / SPRING BOOT</span></article>
+        <article class="capability"><div class="cap-num">03</div><h3>Cloud &amp; data systems</h3><p>Deploy containerized services, design relational schemas, and make production behavior observable.</p><span class="tag">AWS / DOCKER / POSTGRESQL / REDIS</span></article>
+        <article class="capability"><div class="cap-num">04</div><h3>LLM applications</h3><p>Turn language models into products using retrieval, tool calling, agents, structured outputs, and evaluation.</p><span class="tag">RAG / AGENTS / EVALS / OPENAI / GEMINI</span></article>
+        <article class="capability"><div class="cap-num">05</div><h3>Applied ML &amp; vision</h3><p>Research and prototype with trained models, evaluation metrics, computer vision, and privacy-first edge ML.</p><span class="tag">PYTORCH / TENSORFLOW / SCIKIT-LEARN / CV</span></article>
+        <article class="capability"><div class="cap-num">06</div><h3>Automation &amp; CRM</h3><p>Connect APIs and business systems with resilient workflows, human approval, clear state, and useful logs.</p><span class="tag">N8N / ZOHO / WEBHOOKS / WORKFLOW DESIGN</span></article>
+      </div>
+    </section>
+
+    <section class="shell section" id="work">
+      <div class="section-head">
+        <div><div class="eyebrow">Selected work / 002</div><h2>Projects that show range, not just tools.</h2></div>
+        <p class="section-note">Product engineering, cloud delivery, LLM systems, mobile ML, and research-oriented visualization.</p>
+      </div>
+      <div class="systems">
+        <article class="system"><div class="system-title"><small>CASE 01 / PRODUCTION AI</small><a href="https://industrialbriefs.com" target="_blank" rel="noreferrer">IndustrialBriefs ↗</a></div><div class="stage"><b>Stack</b>Python · n8n · Supabase</div><div class="stage"><b>System</b>Multi-stage AI publishing</div><div class="stage"><b>Proof</b>99%+ uptime · 150+ outputs</div></article>
+        <article class="system"><div class="system-title"><small>CASE 02 / DESKTOP PRODUCT</small><a href="https://github.com/github-pratik/AI_agentic_Broswer" target="_blank" rel="noreferrer">AI Agentic Browser ↗</a></div><div class="stage"><b>Stack</b>React · Electron · Node</div><div class="stage"><b>Intelligence</b>GPT · Claude · Gemini</div><div class="stage"><b>Product</b>Natural-language web actions</div></article>
+        <article class="system"><div class="system-title"><small>CASE 03 / MOBILE ML</small><a href="https://github.com/github-pratik/655_Sleep_Prediction" target="_blank" rel="noreferrer">Fatigue Prediction ↗</a></div><div class="stage"><b>Stack</b>Swift · HealthKit · Watch data</div><div class="stage"><b>ML</b>Baseline prediction models</div><div class="stage"><b>Focus</b>Privacy-first on-device path</div></article>
+        <article class="system"><div class="system-title"><small>CASE 04 / RESEARCH SOFTWARE</small><a href="https://github.com/github-pratik/Adaptive_machineLearning_VTK" target="_blank" rel="noreferrer">Adaptive ML Visualization ↗</a></div><div class="stage"><b>Stack</b>VTK.js · WebXR</div><div class="stage"><b>ML</b>TensorFlow.js adaptive LOD</div><div class="stage"><b>Domain</b>Large-scale 3D and VR data</div></article>
+        <article class="system"><div class="system-title"><small>CASE 05 / JAVA BACKEND</small><a href="https://github.com/github-pratik/train_hosted_cloud" target="_blank" rel="noreferrer">Train Reservation API ↗</a></div><div class="stage"><b>Stack</b>Java · Spring Boot · MySQL</div><div class="stage"><b>Security</b>JWT authentication</div><div class="stage"><b>Delivery</b>Tested and AWS-ready</div></article>
+      </div>
+    </section>
+
+    <section class="shell section" id="ai-amplified">
+      <div class="section-head">
+        <div><div class="eyebrow">AI-amplified engineering / 003</div><h2>One engineer. Three operating modes.</h2></div>
+        <p class="section-note">AI compresses the delivery loop. Engineering judgment, verification, and production ownership stay human.</p>
+      </div>
+      <div class="multiplier">
+        <div class="multiplier-top">
+          <div class="multiplier-formula">PRATIK + AI ASSISTANT → HIGH-VELOCITY DELIVERY</div>
+          <p class="multiplier-note">A practical operating model for moving from an ambiguous requirement to a maintained production system.</p>
+        </div>
+        <div class="mode-grid">
+          <article class="mode"><div class="mode-num">MODE / 01</div><h3>Architect</h3><p>Clarifies requirements, maps system boundaries, designs data models, and identifies failure cases before implementation.</p></article>
+          <article class="mode"><div class="mode-num">MODE / 02</div><h3>Builder</h3><p>Ships interfaces, backend services, integrations, data pipelines, and ML or LLM-powered product features.</p></article>
+          <article class="mode"><div class="mode-num">MODE / 03</div><h3>Operator</h3><p>Deploys, observes, debugs, reconciles, documents, and improves the system after it meets real users.</p></article>
+        </div>
+        <div class="assistant-layer"><strong>AI ASSISTANT LAYER</strong><span>Research · code generation · test scaffolding · review · documentation — every output inspected before it ships.</span></div>
+      </div>
+    </section>
+
+    <section class="shell section" id="infrastructure">
+      <div class="section-head">
+        <div><div class="eyebrow">Production systems / 004</div><h2>Infrastructure I have built and operated.</h2></div>
+        <p class="section-note">The invisible systems beneath the interface: services, state, automation, cloud resources, and reliability controls.</p>
+      </div>
+      <div class="infra-panel">
+        <div class="infra-stats" aria-label="Infrastructure outcomes">
+          <div class="infra-stat"><b>635K+</b><span>Events processed</span></div>
+          <div class="infra-stat"><b>93</b><span>Data sources</span></div>
+          <div class="infra-stat"><b>99%+</b><span>Workflow uptime</span></div>
+          <div class="infra-stat"><b>1,300+</b><span>Records reconciled</span></div>
+        </div>
+        <div class="infra-map">
+          <article class="infra-node"><small>Layer / 01</small><h3>Interfaces</h3><p>React · TypeScript · operator dashboards · responsive products · internal tools</p></article>
+          <article class="infra-node"><small>Layer / 02</small><h3>Service layer</h3><p>Python · FastAPI · Java · Spring Boot · Go middleware · REST · WebSockets</p></article>
+          <article class="infra-node"><small>Layer / 03</small><h3>AI &amp; automation</h3><p>LLM agents · RAG · n8n · tool calling · human approval · evaluation loops</p></article>
+          <article class="infra-node"><small>Layer / 04</small><h3>State &amp; data</h3><p>PostgreSQL · Supabase · Redis · MySQL · schemas · indexes · idempotency</p></article>
+          <article class="infra-node"><small>Layer / 05</small><h3>Cloud</h3><p>AWS EC2 · S3 · Lambda · RDS · Bedrock · IAM · CloudWatch</p></article>
+          <article class="infra-node"><small>Layer / 06</small><h3>Delivery &amp; reliability</h3><p>Docker · Compose · GitHub Actions · retries · circuit breakers · backups · audit logs</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell section" id="profile">
+      <div class="section-head">
+        <div><div class="eyebrow">Education &amp; research / 005</div><h2>Computer science foundations behind the products.</h2></div>
+        <p class="section-note">The portfolio should show both what you can ship now and the technical depth you are still building.</p>
+      </div>
+      <div class="profile-grid">
+        <article class="profile-card">
+          <div class="eyebrow">Current study</div>
+          <h3>M.S. in Computer Science</h3>
+          <p>George Mason University · Fairfax, Virginia · Current GPA 3.78/4.0</p>
+          <div class="fact-row"><div class="fact-label">Focus</div><div class="fact-value"><strong>AI/ML systems, cloud-native development, and full-stack engineering.</strong></div></div>
+          <div class="fact-row"><div class="fact-label">Coursework</div><div class="fact-value">Machine Learning · Artificial Intelligence · Cloud Computing · Distributed Systems · Databases · Software Engineering</div></div>
+          <div class="fact-row"><div class="fact-label">Foundation</div><div class="fact-value">B.Tech in Computer Engineering · University of Pune · CGPA 8.51/10.0</div></div>
+        </article>
+        <article class="profile-card">
+          <div class="eyebrow">Research signal</div>
+          <h3>Applied ML with measurable outcomes</h3>
+          <p>Research experience spans computer vision, deep learning, mobile sensing, and adaptive visualization.</p>
+          <div class="fact-row"><div class="fact-label">Publication</div><div class="fact-value"><strong>Springer ICSCS 2023</strong> — Fruits Image Analysis using Computer Vision &amp; Deep Learning.</div></div>
+          <div class="fact-row"><div class="fact-label">Current work</div><div class="fact-value">Privacy-first fatigue prediction using wearable physiology data and on-device readiness planning.</div></div>
+          <div class="fact-row"><div class="fact-label">Credentials</div><div class="fact-value">AWS Cloud Practitioner · Oracle OCI Developer Professional · Oracle Autonomous Database Professional</div></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="shell section" id="credentials">
+      <div class="section-head">
+        <div><div class="eyebrow">Credentials / 006</div><h2>Credentials that support the breadth.</h2></div>
+        <p class="section-note">Verified learning across web development, cloud foundations, software delivery, generative AI, data science, and databases.</p>
+      </div>
+      <div class="credential-grid">
+        <article class="credential"><div class="credential-top"><span>Honors</span><span>Spring 2025</span></div><div class="credential-mark">CP</div><h3>CodePath Intermediate Web Development</h3><p>Advanced web application development and product delivery.</p></article>
+        <article class="credential"><div class="credential-top"><span>Certified</span><span>Jan 2025</span></div><div class="credential-mark">AWS</div><h3>AWS Certified Cloud Practitioner</h3><p>Cloud concepts, security, core services, billing, and operations.</p></article>
+        <article class="credential"><div class="credential-top"><span>Professional</span><span>Valid to Oct 2027</span></div><div class="credential-mark">OCI</div><h3>Oracle Cloud Infrastructure 2025 Certified Developer Professional</h3><p>Cloud-native application development and OCI service integration.</p></article>
+        <article class="credential"><div class="credential-top"><span>Professional</span><span>Valid to Oct 2027</span></div><div class="credential-mark">OCI</div><h3>Oracle Cloud Infrastructure 2025 Certified Generative AI Professional</h3><p>Generative AI services, LLM applications, retrieval, and deployment patterns.</p></article>
+        <article class="credential"><div class="credential-top"><span>Professional</span><span>Valid to Oct 2027</span></div><div class="credential-mark">OCI</div><h3>Oracle Cloud Infrastructure 2025 Certified Data Science Professional</h3><p>Machine-learning workflows, model development, and production data science.</p></article>
+        <article class="credential"><div class="credential-top"><span>Professional</span><span>Valid to Oct 2027</span></div><div class="credential-mark">OCI</div><h3>Oracle AI Autonomous Database 2025 Certified Professional</h3><p>Autonomous data services, database operations, and AI-enabled data workflows.</p></article>
+      </div>
+    </section>
+
+    <section class="shell section" id="experience">
+      <div class="section-head">
+        <div><div class="eyebrow">Experience / 007</div><h2>Software delivery in real operating environments.</h2></div>
+        <p class="section-note">The forward-deployed work stays visible here as evidence of ownership, requirements discovery, and production delivery.</p>
+      </div>
+      <div class="career-grid">
+        <article class="role"><div class="role-top"><span>May 2026 — present</span><span>Remote</span></div><h3>AI Solutions Engineer</h3><h4>VisioneerIT</h4><p>Builds production AI and data systems across Python services, PostgreSQL, containerized delivery, and AWS infrastructure.</p></article>
+        <article class="role"><div class="role-top"><span>May 2026 — present</span><span>Fairfax, VA</span></div><h3>Software Engineer Intern</h3><h4>GUTTS · AI &amp; Automation</h4><p>Replaces spreadsheet-heavy operations with CRM applications, Python automation, API integrations, and documented workflows.</p></article>
+        <article class="role"><div class="role-top"><span>Jun 2026 — present</span><span>Volunteer</span></div><h3>Forward Deployed Engineer</h3><h4>Blue Horse Digital</h4><p>Translates ambiguous business needs into voice-AI intake flows, structured state, integrations, and human escalation paths.</p></article>
+        <article class="role"><div class="role-top"><span>Jun — Aug 2023</span><span>Pune, India</span></div><h3>Software Engineering Intern</h3><h4>Persistent Systems</h4><p>Developed Java enterprise modules, improved SQL performance, and supported code review, debugging, and CI/CD in Agile sprints.</p></article>
+      </div>
+    </section>
+
+    <section class="shell section">
+      <div class="section-head">
+        <div><div class="eyebrow">How I build / 008</div><h2>Strong foundations. Practical delivery.</h2></div>
+      </div>
+      <div class="principles">
+        <article class="principle"><strong>Engineer the whole path</strong><p>Understand the interface, service, data, model, and deployment boundaries — not just one isolated layer.</p></article>
+        <article class="principle"><strong>Measure intelligent systems</strong><p>Use tests, evaluation sets, logs, and failure analysis so AI behavior is inspectable and improves over time.</p></article>
+        <article class="principle"><strong>Build with the user</strong><p>Translate real constraints into small, testable releases and documentation that the next engineer can maintain.</p></article>
+      </div>
+    </section>
+
+    <section class="shell section" id="introduction">
+      <div class="section-head">
+        <div><div class="eyebrow">Private introduction / 009</div><h2>Leave a signal. I’ll follow up.</h2></div>
+        <p class="section-note">A consent-based introduction for recruiters, collaborators, and builders who want to continue the conversation.</p>
+      </div>
+      <div class="lead-panel">
+        <div class="lead-explainer">
+          <div class="eyebrow">What happens next</div>
+          <h3>A useful follow-up, not hidden tracking.</h3>
+          <p>Your browser cannot reveal your identity. If you choose to introduce yourself, this workflow keeps the handoff organized and sends one immediate confirmation.</p>
+          <div class="lead-flow" aria-label="Lead automation flow">
+            <div class="lead-flow-step"><b>01</b><div><strong>You submit this form</strong><span>Email or LinkedIn profile + explicit consent</span></div></div>
+            <div class="lead-flow-step"><b>02</b><div><strong>n8n validates the introduction</strong><span>Spam check · normalization · timestamp</span></div></div>
+            <div class="lead-flow-step"><b>03</b><div><strong>The lead is organized</strong><span>Google Sheets or Notion + inbox notification</span></div></div>
+            <div class="lead-flow-step"><b>04</b><div><strong>You receive confirmation</strong><span>One email with Pratik’s links and response expectation</span></div></div>
+          </div>
+        </div>
+        <form class="lead-form" id="leadForm" novalidate data-webhook-url="">
+          <div class="form-grid">
+            <div class="field"><label for="leadName">Name *</label><input id="leadName" name="name" type="text" autocomplete="name" maxlength="100" required placeholder="Your name"></div>
+            <div class="field"><label for="leadCompany">Company</label><input id="leadCompany" name="company" type="text" autocomplete="organization" maxlength="120" placeholder="Where you work"></div>
+            <div class="field"><label for="leadEmail">Email</label><input id="leadEmail" name="email" type="email" autocomplete="email" maxlength="160" placeholder="you@company.com"></div>
+            <div class="field"><label for="leadLinkedIn">LinkedIn profile</label><input id="leadLinkedIn" name="linkedinUrl" type="url" inputmode="url" maxlength="240" placeholder="https://linkedin.com/in/..."></div>
+            <div class="field full"><label for="leadIntent">What brings you here? *</label><select id="leadIntent" name="intent" required><option value="">Choose one</option><option>Hiring opportunity</option><option>Project collaboration</option><option>Technical conversation</option><option>Networking</option><option>Something else</option></select></div>
+            <div class="field full"><label for="leadMessage">A little context</label><textarea id="leadMessage" name="message" maxlength="1000" placeholder="Role, project, idea, or the best way to continue the conversation"></textarea><span class="field-hint">Provide at least an email or LinkedIn profile. Nothing is collected until you press send.</span></div>
+            <div class="honeypot" aria-hidden="true"><label for="leadWebsite">Website</label><input id="leadWebsite" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          </div>
+          <label class="consent" for="leadConsent"><input id="leadConsent" name="consent" type="checkbox" required><span class="consent-copy">I agree that Pratik may store these details and contact me about this introduction. I understand this is not a mailing-list subscription.</span></label>
+          <div class="form-footer">
+            <p class="form-status" id="leadStatus" role="status" aria-live="polite">READY / Your details stay private.</p>
+            <button class="button primary form-submit" id="leadSubmit" type="submit">Send introduction <span class="arrow">↗</span></button>
+          </div>
+          <p class="privacy-line">DATA / Name, contact details, message, page source, and submission time. No fingerprinting. No automatic LinkedIn connection requests. Suggested retention: delete inactive introductions after 90 days.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="shell cta" id="contact">
+      <div><div class="eyebrow">Let’s build</div><h2>Need a developer who can move from code to deployed system?</h2></div>
+      <a class="button primary" href="mailto:p.pshpatil@gmail.com">Start a conversation <span class="arrow">↗</span></a>
+    </section>
+  </main>
+
+  <aside class="byte-guide" id="byteGuide" aria-label="Byte, Pratik’s AI portfolio companion">
+    <div class="byte-bubble" id="byteBubble" role="status" aria-live="polite">
+      <div class="byte-label">BYTE / AI COMPANION</div>
+      <p class="byte-message" id="byteMessage">Hi — I’m Byte, Pratik’s AI companion. Let me show you how he builds across software, cloud, and intelligence.</p>
+      <div class="byte-actions">
+        <button class="byte-action" id="byteNext" type="button">NEXT STOP ↓</button>
+        <button class="byte-minimize" id="byteMinimize" type="button" aria-label="Minimize Byte’s message">MINIMIZE</button>
+      </div>
+    </div>
+    <button class="byte-pet" id="bytePet" type="button" aria-label="Ask Byte to introduce Pratik">
+      <img src="assets/byte-mascot.png" alt="">
+      <span class="byte-presence">BYTE / ONLINE</span>
+    </button>
+  </aside>
+
+  <footer class="shell footer"><span>PRATIK PATIL / SOFTWARE DEVELOPER / M.S. COMPUTER SCIENCE</span><span>FULL STACK · CLOUD · AI/ML · AUTOMATION</span></footer>
+  <script>
+    const button = document.getElementById('themeToggle');
+    button.addEventListener('click', () => {
+      const next = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
+      document.body.dataset.theme = next;
+      button.textContent = next === 'dark' ? '☼' : '◐';
+      button.setAttribute('aria-label', `Switch to ${next === 'dark' ? 'light' : 'dark'} theme`);
+    });
+
+    const runWorkflow = document.getElementById('runWorkflow');
+    const workflowStatus = document.getElementById('workflowStatus');
+    const runLog = document.getElementById('runLog');
+    const workflowNodes = [...document.querySelectorAll('.node[data-step]')].sort((a, b) => Number(a.dataset.step) - Number(b.dataset.step));
+    const stepCopy = [
+      'Product requirement defined · user path mapped',
+      'React interface composed · states connected',
+      'Backend service ready · contracts validated',
+      'Intelligence layer evaluated · guardrails active',
+      'AWS deployment ready · tests and telemetry connected'
+    ];
+    let runTimer;
+    runWorkflow.addEventListener('click', () => {
+      if (runTimer) return;
+      workflowNodes.forEach(node => node.classList.remove('active', 'completed'));
+      runWorkflow.disabled = true;
+      runWorkflow.textContent = 'RUNNING…';
+      workflowStatus.textContent = 'RUNNING';
+      let step = 0;
+      const advance = () => {
+        if (step > 0) workflowNodes[step - 1].classList.replace('active', 'completed');
+        if (step < workflowNodes.length) {
+          workflowNodes[step].classList.add('active');
+          runLog.innerHTML = `<span>→</span> ${stepCopy[step]}`;
+          step += 1;
+          runTimer = setTimeout(advance, 650);
+          return;
+        }
+        workflowNodes.at(-1).classList.replace('active', 'completed');
+        workflowStatus.textContent = 'COMPLETE';
+        runLog.innerHTML = '<span>✓</span> 5 layers traced · tests passed · deployment ready';
+        runWorkflow.disabled = false;
+        runWorkflow.textContent = 'RUN AGAIN';
+        runTimer = undefined;
+      };
+      advance();
+    });
+
+    const bytePet = document.getElementById('bytePet');
+    const byteBubble = document.getElementById('byteBubble');
+    const byteMessage = document.getElementById('byteMessage');
+    const byteNext = document.getElementById('byteNext');
+    const byteMinimize = document.getElementById('byteMinimize');
+    const byteTour = [
+      { id: 'top', message: 'Hi — I’m Byte, Pratik’s AI companion. He is a software developer and M.S. Computer Science student. I’ll show you the range behind his work.' },
+      { id: 'capabilities', message: 'Pratik works across React, Java, Python, AWS, databases, LLM applications, and computer vision — not only automation.' },
+      { id: 'work', message: 'These projects span production AI, desktop software, mobile ML, research visualization, and Java backend systems.' },
+      { id: 'ai-amplified', message: 'With AI assistants, he operates in three modes: architect, builder, and operator. AI accelerates the loop; Pratik owns the decisions.' },
+      { id: 'infrastructure', message: 'This is the production layer: services, data, agents, AWS, containers, CI/CD, retries, backups, and observability.' },
+      { id: 'profile', message: 'Graduate study and published computer-vision research give the product work deeper technical foundations.' },
+      { id: 'credentials', message: 'CodePath Honors, AWS Cloud Practitioner, and four Oracle professional certifications support that breadth.' },
+      { id: 'experience', message: 'Pratik has delivered in enterprise, startup, and forward-deployed environments — from requirements through production support.' },
+      { id: 'introduction', message: 'Want to continue? Share an email or LinkedIn profile here. The workflow records only what you submit and never sends an automatic LinkedIn request.' },
+      { id: 'contact', message: 'That’s the tour. Click me anytime, or start a conversation with Pratik below.' }
+    ];
+    let byteIndex = 0;
+
+    const speakAsByte = (index, shouldScroll = false) => {
+      byteIndex = (index + byteTour.length) % byteTour.length;
+      const stop = byteTour[byteIndex];
+      byteBubble.classList.remove('is-minimized');
+      byteMinimize.textContent = 'MINIMIZE';
+      byteMinimize.setAttribute('aria-label', 'Minimize Byte’s message');
+      byteMessage.classList.remove('is-speaking');
+      void byteMessage.offsetWidth;
+      byteMessage.textContent = stop.message;
+      byteMessage.classList.add('is-speaking');
+      if (shouldScroll) document.getElementById(stop.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    byteNext.addEventListener('click', () => speakAsByte(byteIndex + 1, true));
+    bytePet.addEventListener('click', () => {
+      bytePet.classList.remove('is-booped');
+      void bytePet.offsetWidth;
+      bytePet.classList.add('is-booped');
+      if (byteBubble.classList.contains('is-minimized')) speakAsByte(byteIndex);
+      else speakAsByte(byteIndex + 1);
+    });
+    bytePet.addEventListener('animationend', () => bytePet.classList.remove('is-booped'));
+    byteMinimize.addEventListener('click', () => {
+      const minimized = byteBubble.classList.toggle('is-minimized');
+      byteMinimize.textContent = minimized ? 'RESTORE' : 'MINIMIZE';
+      byteMinimize.setAttribute('aria-label', minimized ? 'Restore Byte’s message' : 'Minimize Byte’s message');
+    });
+
+    const byteObserver = new IntersectionObserver((entries) => {
+      const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (!visible) return;
+      const index = byteTour.findIndex(stop => stop.id === visible.target.id);
+      if (index >= 0 && index !== byteIndex) speakAsByte(index);
+    }, { threshold: [.38, .58] });
+    byteTour.forEach(stop => {
+      const section = document.getElementById(stop.id);
+      if (section) byteObserver.observe(section);
+    });
+
+    const finePointer = window.matchMedia('(pointer: fine)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (finePointer.matches && !reducedMotion.matches) {
+      window.addEventListener('pointermove', event => {
+        const x = ((event.clientX / window.innerWidth) - .5) * 12;
+        const y = ((event.clientY / window.innerHeight) - .5) * 9;
+        bytePet.style.setProperty('--pet-x', `${x.toFixed(1)}px`);
+        bytePet.style.setProperty('--pet-y', `${y.toFixed(1)}px`);
+      }, { passive: true });
+    }
+
+    const leadForm = document.getElementById('leadForm');
+    const leadStatus = document.getElementById('leadStatus');
+    const leadSubmit = document.getElementById('leadSubmit');
+    const leadStartedAt = Date.now();
+    const leadWebhookUrl = window.PORTFOLIO_LEAD_WEBHOOK_URL || leadForm.dataset.webhookUrl;
+
+    const setLeadStatus = (message, state = '') => {
+      leadStatus.textContent = message;
+      leadStatus.dataset.state = state;
+    };
+
+    leadForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const data = new FormData(leadForm);
+      const name = String(data.get('name') || '').trim();
+      const email = String(data.get('email') || '').trim();
+      const linkedinUrl = String(data.get('linkedinUrl') || '').trim();
+      const intent = String(data.get('intent') || '').trim();
+      const consent = data.get('consent') === 'on';
+
+      if (!leadForm.checkValidity()) {
+        leadForm.reportValidity();
+        setLeadStatus('CHECK / Complete the required fields.', 'error');
+        return;
+      }
+      if (!email && !linkedinUrl) {
+        setLeadStatus('CHECK / Add an email or LinkedIn profile.', 'error');
+        document.getElementById('leadEmail').focus();
+        return;
+      }
+      if (linkedinUrl) {
+        try {
+          const profile = new URL(linkedinUrl);
+          if (!/(^|\.)linkedin\.com$/i.test(profile.hostname) || !profile.pathname.startsWith('/in/')) throw new Error('Invalid profile');
+        } catch {
+          setLeadStatus('CHECK / Enter a complete LinkedIn profile URL.', 'error');
+          document.getElementById('leadLinkedIn').focus();
+          return;
+        }
+      }
+      if (!consent) {
+        setLeadStatus('CHECK / Consent is required before sending.', 'error');
+        return;
+      }
+      if (String(data.get('website') || '').trim()) return;
+      if (!leadWebhookUrl || leadWebhookUrl.includes('YOUR_')) {
+        setLeadStatus('DEMO / Form ready. Connect the n8n webhook to accept introductions.', 'error');
+        return;
+      }
+
+      const query = new URLSearchParams(window.location.search);
+      const payload = {
+        name,
+        company: String(data.get('company') || '').trim(),
+        email,
+        linkedinUrl,
+        intent,
+        message: String(data.get('message') || '').trim(),
+        consent,
+        submittedAt: new Date().toISOString(),
+        sourcePage: window.location.href.split('#')[0],
+        referrer: document.referrer || 'direct',
+        campaign: {
+          source: query.get('utm_source') || '',
+          medium: query.get('utm_medium') || '',
+          campaign: query.get('utm_campaign') || ''
+        },
+        timeToSubmitMs: Date.now() - leadStartedAt
+      };
+
+      leadSubmit.disabled = true;
+      leadSubmit.textContent = 'SENDING…';
+      setLeadStatus('SENDING / Securely handing off to the workflow.');
+      try {
+        const response = await fetch(leadWebhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!response.ok) throw new Error(`Request failed: ${response.status}`);
+        leadForm.reset();
+        setLeadStatus('RECEIVED / Check your inbox for confirmation.', 'success');
+      } catch {
+        setLeadStatus('OFFLINE / Could not send. Please use the email link below.', 'error');
+      } finally {
+        leadSubmit.disabled = false;
+        leadSubmit.innerHTML = 'Send introduction <span class="arrow">↗</span>';
+      }
+    });
+  </script>
+</body>
+</html>

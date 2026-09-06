@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Pratik Patil’s Oracle Cloud automation deployment package: service boundaries, HTTPS, persistent state, health checks, and recovery." />
+  <meta name="theme-color" content="#f8f7f3" />
+  <title>Cloud deployment notes — Pratik Patil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;550;600;700&family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body data-theme="light">
+  <header class="shell nav"><a class="brand" href="../">pratik<span class="brand-dot">.</span></a><a class="text-link" href="../#engineering">← Back to the portfolio</a></header>
+  <main class="shell deployment-article">
+    <div class="eyebrow">ENGINEERING NOTES / CLOUD DEPLOYMENT PACKAGE</div>
+    <h1>The application is<br><em>only the beginning.</em></h1>
+    <p>This Oracle Cloud Infrastructure deployment package brings n8n, PostgreSQL, and Caddy together on an ARM virtual machine. It documents the service boundaries, configuration, health checks, and recovery steps needed to operate an automation service.</p>
+    <h2>Separate the public edge from the data.</h2>
+    <pre aria-label="Cloud service architecture">HTTPS request
+  ↓
+Caddy · TLS termination & security headers
+  ↓ private edge network
+n8n · Workflow execution
+  ↓ internal database network
+PostgreSQL · Persistent execution state</pre>
+    <p>Caddy is the only container with published ports. n8n connects to both the edge and database networks; PostgreSQL uses an internal Docker network. Database credentials and the n8n encryption key come from environment configuration.</p>
+    <h2>Make service health part of startup.</h2>
+    <ul>
+      <li><strong>Database readiness:</strong> PostgreSQL reports readiness with <code>pg_isready</code>.</li>
+      <li><strong>Ordered startup:</strong> n8n waits for a healthy database; Caddy waits for a healthy n8n service.</li>
+      <li><strong>Application check:</strong> the n8n health probe calls <code>/healthz</code>. A helper script also checks the public HTTPS endpoint and container status.</li>
+      <li><strong>Persistent state:</strong> named volumes retain the database, application data, and TLS state across container replacement.</li>
+    </ul>
+    <h2>Plan recovery before an upgrade.</h2>
+    <p>The backup script creates PostgreSQL custom-format dumps and removes local dumps older than 14 days. The runbook calls for copying backups off the virtual machine, then checking service health and the webhook after upgrades. Scheduling backups and configuring an off-server destination are deployment steps.</p>
+    <h2>What this package includes</h2>
+    <p>A Docker Compose definition, Caddy configuration, database backup script, health-check script, and an OCI setup runbook. This page describes those implementation artifacts; it is not a live infrastructure status report.</p>
+    <a class="text-link" href="../#project-train">Explore my AWS ticketing project <span aria-hidden="true">↗</span></a>
+  </main>
+</body>
+</html>

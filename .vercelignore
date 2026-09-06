@@ -1,0 +1,7 @@
+# Upload only the website source and the files needed to build it.
+/*
+!src
+!scripts
+!package.json
+!vercel.json
+/scripts/serve.mjs
