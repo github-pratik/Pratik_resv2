@@ -4,7 +4,7 @@ function setTheme(theme) {
   document.body.dataset.theme = theme;
   themeButton.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`);
   themeButton.setAttribute('aria-pressed', String(theme === 'dark'));
-  themeMeta.setAttribute('content', theme === 'dark' ? '#1d211e' : '#f8f7f3');
+  themeMeta.setAttribute('content', theme === 'dark' ? '#1d211e' : '#f8f6ef');
 }
 try {
   const savedTheme = localStorage.getItem('portfolio-theme');

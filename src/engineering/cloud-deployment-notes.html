@@ -5,10 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Pratik Patil’s Oracle Cloud automation deployment package: service boundaries, HTTPS, persistent state, health checks, and recovery." />
   <meta name="theme-color" content="#f8f7f3" />
+  <link rel="canonical" href="https://pratikportfolio.vercel.app/engineering/cloud-deployment-notes" />
   <title>Cloud deployment notes — Pratik Patil</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;550;600;700&family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="../styles.css" />
 </head>
@@ -16,7 +14,7 @@
   <header class="shell nav"><a class="brand" href="../">pratik<span class="brand-dot">.</span></a><a class="text-link" href="../#engineering">← Back to the portfolio</a></header>
   <main class="shell deployment-article">
     <div class="eyebrow">ENGINEERING NOTES / CLOUD DEPLOYMENT PACKAGE</div>
-    <h1>The application is<br><em>only the beginning.</em></h1>
+    <h1>Oracle Cloud <br><em>deployment notes</em></h1>
     <p>This Oracle Cloud Infrastructure deployment package brings n8n, PostgreSQL, and Caddy together on an ARM virtual machine. It documents the service boundaries, configuration, health checks, and recovery steps needed to operate an automation service.</p>
     <h2>Separate the public edge from the data.</h2>
     <pre aria-label="Cloud service architecture">HTTPS request
@@ -38,7 +36,7 @@ PostgreSQL · Persistent execution state</pre>
     <p>The backup script creates PostgreSQL custom-format dumps and removes local dumps older than 14 days. The runbook calls for copying backups off the virtual machine, then checking service health and the webhook after upgrades. Scheduling backups and configuring an off-server destination are deployment steps.</p>
     <h2>What this package includes</h2>
     <p>A Docker Compose definition, Caddy configuration, database backup script, health-check script, and an OCI setup runbook. This page describes those implementation artifacts; it is not a live infrastructure status report.</p>
-    <a class="text-link" href="../#project-train">Explore my AWS ticketing project <span aria-hidden="true">↗</span></a>
+    <a class="text-link" href="../#project-train">Explore my AWS ticketing project <span aria-hidden="true"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 16 16 4M4 4H16V16"/></svg></span></a>
   </main>
 </body>
 </html>

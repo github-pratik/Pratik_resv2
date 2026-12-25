@@ -2,7 +2,7 @@
 
 Live site: [pratikportfolio.vercel.app](https://pratikportfolio.vercel.app/)
 
-Pratik's production portfolio highlights cloud deployment, agentic systems, retrieval-augmented generation, and applied AI work. It is a lightweight static site with a small local “Byte” portfolio guide that answers from vetted project information in the browser.
+Pratik’s production portfolio highlights applied AI, backend systems, enterprise search and workflow automation. It is a lightweight static site with a small local “Byte” portfolio guide that answers from vetted project information in the browser.
 
 ## Run locally
 

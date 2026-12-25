@@ -2,14 +2,12 @@ import { answerByteQuestion, getByteTopic, petReactions, tourStops } from './byt
 
 const panel = document.getElementById('bytePanel');
 const launcher = document.getElementById('byteLauncher');
-const heroButton = document.getElementById('byteHeroButton');
 const closeButton = document.getElementById('byteClose');
 const log = document.getElementById('byteLog');
 const form = document.getElementById('byteForm');
 const input = document.getElementById('byteQuestion');
 const mood = document.getElementById('byteMood');
 const petButton = document.getElementById('bytePet');
-const nudge = document.getElementById('byteNudge');
 const tour = document.getElementById('byteTour');
 const tourHeading = document.getElementById('byteTourTitle');
 const tourCopy = document.getElementById('byteTourCopy');
@@ -23,10 +21,6 @@ let petCount = 0;
 let petTimer;
 let returnFocus = launcher;
 
-function dismissNudge() {
-  nudge.hidden = true;
-  try { sessionStorage.setItem('byte-intro-dismissed', 'true'); } catch { /* Optional preference. */ }
-}
 
 function appendMessage(sender, text, actions = []) {
   const message = document.createElement('div');
@@ -63,7 +57,7 @@ function resetConversation() {
   log.replaceChildren();
   lastTopic = '';
   input.value = '';
-  appendMessage('byte', 'Hi! I’m Byte, Pratik’s digital pet. I know my way around his projects. Ask me about cloud work, LLMs, or agents — or let me give you the quick tour.');
+  appendMessage('byte', 'Hi! I’m Byte, Pratik’s digital pet. I know my way around his projects. Ask me about admissions automation, AI agents or contract search — or let me give you the quick tour.');
 }
 
 function endTour(restoreFocus = false) {
@@ -74,11 +68,9 @@ function endTour(restoreFocus = false) {
 
 function openPanel(trigger = launcher) {
   endTour();
-  dismissNudge();
   returnFocus = trigger;
   panel.hidden = false;
   launcher.setAttribute('aria-expanded', 'true');
-  heroButton.setAttribute('aria-expanded', 'true');
   launcher.classList.add('is-open');
   // Focus the close control so opening on mobile doesn't summon the keyboard.
   closeButton.focus({ preventScroll: true });
@@ -88,7 +80,6 @@ function openPanel(trigger = launcher) {
 function closePanel(restoreFocus = true) {
   panel.hidden = true;
   launcher.setAttribute('aria-expanded', 'false');
-  heroButton.setAttribute('aria-expanded', 'false');
   launcher.classList.remove('is-open');
   if (restoreFocus) (returnFocus?.isConnected ? returnFocus : launcher).focus({ preventScroll: true });
 }
@@ -96,6 +87,8 @@ function closePanel(restoreFocus = true) {
 function navigateTo(id, expand, moveFocus = true) {
   const target = document.getElementById(id);
   if (!target) return;
+  const archive = target.closest("details.project-archive");
+  if (archive) archive.open = true;
   if (expand) {
     const detail = expand === 'self' ? target : target.querySelector(expand);
     if (detail?.tagName === 'DETAILS') detail.open = true;
@@ -115,14 +108,13 @@ function showTourStop(index) {
   if (index >= tourStops.length) {
     endTour();
     openPanel(launcher);
-    appendMessage('byte', 'Tour complete. You’ve seen cloud delivery, production agents, retrieval, and recovery. Good exploring! Want to meet the person behind the projects?', [{ label: 'Meet Pratik', target: 'about' }, { label: 'Start a conversation', target: 'contact' }]);
+    appendMessage('byte', 'Tour complete. You’ve seen publishing, task approval, contract search and retrieval evaluation. Good exploring! Want to meet the person behind the projects?', [{ label: 'Meet Pratik', target: 'about' }, { label: 'Start a conversation', target: 'contact' }]);
     return;
   }
   tourIndex = Math.max(0, index);
   const stop = tourStops[tourIndex];
   lastTopic = stop.topic;
   closePanel(false);
-  dismissNudge();
   tour.hidden = false;
   tourProgress.textContent = `BYTE’S QUICK TOUR · ${tourIndex + 1} OF ${tourStops.length}`;
   tourHeading.textContent = stop.title;
@@ -148,10 +140,7 @@ function askQuestion(question) {
 }
 
 launcher.addEventListener('click', () => panel.hidden ? openPanel(launcher) : closePanel());
-heroButton.addEventListener('click', () => openPanel(heroButton));
 closeButton.addEventListener('click', () => closePanel());
-document.getElementById('byteNudgeOpen').addEventListener('click', () => openPanel(launcher));
-document.getElementById('byteNudgeDismiss').addEventListener('click', dismissNudge);
 document.getElementById('byteReset').addEventListener('click', () => { resetConversation(); input.focus(); });
 document.getElementById('byteStartTour').addEventListener('click', () => showTourStop(0));
 document.getElementById('byteTourClose').addEventListener('click', () => endTour(true));
@@ -186,17 +175,14 @@ document.addEventListener('keydown', event => {
   if (event.key !== 'Escape') return;
   if (!panel.hidden) closePanel();
   else if (!tour.hidden) endTour(true);
-  else dismissNudge();
 });
 document.addEventListener('pointerdown', event => {
-  if (!panel.hidden && !panel.contains(event.target) && !launcher.contains(event.target) && !heroButton.contains(event.target)) closePanel(false);
+  if (!panel.hidden && !panel.contains(event.target) && !launcher.contains(event.target)) closePanel(false);
 });
 // A non-modal panel can be left with Tab; close it once focus moves back to the page.
 panel.addEventListener('focusout', event => {
-  if (event.relatedTarget && !panel.contains(event.relatedTarget) && !launcher.contains(event.relatedTarget) && !heroButton.contains(event.relatedTarget)) closePanel(false);
+  if (event.relatedTarget && !panel.contains(event.relatedTarget) && !launcher.contains(event.relatedTarget)) closePanel(false);
 });
 
 resetConversation();
 launcher.hidden = false;
-heroButton.disabled = false;
-try { nudge.hidden = sessionStorage.getItem('byte-intro-dismissed') === 'true'; } catch { nudge.hidden = false; }

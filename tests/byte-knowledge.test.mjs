@@ -62,11 +62,18 @@ test('returns independent replies so callers cannot overwrite future answers', (
 test('every answer and tour stop leads to an existing local destination', () => {
   const html = readFileSync(new URL('../src/index.html', import.meta.url), 'utf8');
   const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]));
-  const topicNames = ['projects', 'cloud', 'industrial', 'housing', 'fitfindr', 'agents', 'llm', 'browser', 'about', 'education', 'experience', 'skills', 'contact', 'resume', 'byte', 'hello', 'thanks', 'unknown'];
+  const topicNames = ['projects', 'gutts', 'meeting', 'oryon', 'cloud', 'industrial', 'housing', 'fitfindr', 'agents', 'llm', 'browser', 'about', 'education', 'experience', 'skills', 'contact', 'resume', 'byte', 'hello', 'thanks', 'unknown'];
   for (const name of topicNames) {
     for (const action of getByteTopic(name).actions) assert.ok(ids.has(action.target), `${name}: ${action.target}`);
   }
   assert.equal(tourStops.length, 4);
   assert.equal(new Set(tourStops.map(stop => stop.target)).size, 4);
   for (const stop of tourStops) assert.ok(ids.has(stop.target), stop.target);
+});
+
+test('answers portfolio questions about the featured workflows', () => {
+  assert.equal(answerByteQuestion('How did GUTTS save staff hours?').topic, 'gutts');
+  assert.equal(answerByteQuestion('Who approves meeting tasks?').topic, 'meeting');
+  assert.equal(answerByteQuestion('How does OryonIQ handle contract search?').topic, 'oryon');
+  assert.match(getByteTopic('education').text, /3\.74/);
 });

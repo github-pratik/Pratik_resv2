@@ -1,8 +1,20 @@
 // Byte's knowledge is deliberately limited to the portfolio's documented content.
 // No visitor messages leave the browser and no model API is called.
 const topics = {
+  meeting: {
+    text: 'Pratik built an AI Meeting Agent with Claude, TypeScript and Cloudflare Workers. Staff review each proposed owner and due date before a task goes to Zoho CRM.',
+    actions: [{ label: 'Explore the meeting agent', target: 'project-meeting', expand: '.project-notes' }]
+  },
+  oryon: {
+    text: 'OryonIQ uses vector search to find contract passages. Pratik built a retrieval workflow that cites the original clauses so buyers can check the answer.',
+    actions: [{ label: 'See contract search', target: 'project-oryon', expand: '.project-notes' }]
+  },
+  gutts: {
+    text: 'Pratik connected tour scheduling, signed agreements and admissions records in Zoho CRM. He estimates the team saved around 100 staff hours in three months.',
+    actions: [{ label: 'See GUTTS experience', target: 'experience' }]
+  },
   projects: {
-    text: 'Four good places to start: IndustrialBriefs for production agents, Train Ticketing for AWS delivery, GMU Housing for source-grounded answers, and FitFindr for planning and recovery. Pick a trail — I know the way.',
+    text: 'Start with IndustrialBriefs for AI publishing, the Meeting Agent for task approval, OryonIQ for contract search and GMU Housing for retrieval evaluation. You’ll also find FitFindr and AWS ticketing under More projects.',
     actions: [{ label: 'Explore selected work', target: 'work' }, { label: 'See the system architecture', target: 'engineering' }]
   },
   cloud: {
@@ -10,7 +22,7 @@ const topics = {
     actions: [{ label: 'Explore the AWS project', target: 'project-train', expand: '.project-notes' }, { label: 'Read cloud & operations notes', target: 'engineering', expand: '.cloud-notes' }]
   },
   industrial: {
-    text: 'IndustrialBriefs is an agentic newsroom. Scout finds stories, Writer drafts them, SEO and context workflows enrich them, and Publisher delivers to Ghost. Supabase holds shared state; Maintainer and Error Handler workflows handle operational recovery. That’s my kind of teamwork.',
+    text: 'Pratik built an AI pipeline for IndustrialBriefs, a site with over 11,000 public posts. The pipeline groups related coverage, drafts articles, publishes to Ghost and tracks failures by source. The count describes the whole site archive.',
     actions: [{ label: 'See the agent architecture', target: 'engineering' }, { label: 'Open the case study', target: 'project-industrial', expand: '.project-notes' }]
   },
   housing: {
@@ -34,15 +46,15 @@ const topics = {
     actions: [{ label: 'Find the browser project', target: 'projectArchive', expand: 'self' }]
   },
   about: {
-    text: 'Pratik is a software developer in Fairfax, Virginia, pursuing an M.S. in Computer Science at George Mason University. His work connects interfaces, cloud delivery, and applied AI. He cares about understanding what ships — including the decisions and failure paths behind it.',
+    text: 'Pratik is a software engineer in Fairfax, Virginia. He earned an M.S. in Computer Science at George Mason University. He builds backend systems and AI applications for publishers, admissions staff and procurement teams.',
     actions: [{ label: 'Meet Pratik', target: 'about' }, { label: 'Explore his experience', target: 'experience' }]
   },
   education: {
-    text: 'Pratik is pursuing an M.S. in Computer Science at George Mason University, with a listed GPA of 3.78/4.0. His background includes a B.Tech in Computer Engineering, published computer-vision research, AWS Cloud Practitioner certification, and Oracle professional credentials.',
+    text: 'Pratik earned an M.S. in Computer Science at George Mason University in May 2026 with a 3.74/4.0 GPA. He also has a B.Tech in Computer Engineering, published computer vision research and AWS and Oracle credentials.',
     actions: [{ label: 'Education, research & credentials', target: 'about', expand: '.research-details' }]
   },
   experience: {
-    text: 'His listed roles include AI Solutions Engineer at VisioneerIT, Software Engineer Intern at GUTTS, and volunteer Forward Deployed Engineer at Blue Horse Digital. Earlier internships were at Persistent Systems and PHN Technology. The timeline connects each role to the work involved.',
+    text: 'Pratik joined GUTTS as an intern and became an AI Business Systems Engineer. At VisioneerIT he moved from an ML internship into an AI Solutions Engineer role. He also volunteered at Blue Horse Digital and interned at Persistent Systems and PHN Technology.',
     actions: [{ label: 'Explore the experience timeline', target: 'experience' }]
   },
   skills: {
@@ -54,7 +66,7 @@ const topics = {
     actions: [{ label: 'Contact Pratik', target: 'contact' }]
   },
   resume: {
-    text: 'You’ll find a link to Pratik’s full résumé beside his experience timeline. It opens the document he has linked from this portfolio.',
+    text: 'Open the one-page PDF from the top of the homepage or beside the experience timeline. It covers Pratik’s work, projects, technical skills and education.',
     actions: [{ label: 'Find the résumé', target: 'experience' }]
   },
   byte: {
@@ -77,6 +89,9 @@ const topics = {
 
 const matchers = [
   ['byte', /\b(byte|pet|cat|kitty|kitten|scratch|purr)\b|who are you|are you (?:an? )?(?:ai|real)|what (?:model|llm) (?:are you|do you use)|do you use (?:a )?(?:live )?(?:language model|llm|ai)/],
+  ['meeting', /\b(meetings?|transcription|minutes)\b/],
+  ['oryon', /\b(oryon\s?iq|procurement|contracts?|clauses?)\b/],
+  ['gutts', /\b(gutts|admissions|enrollment|staff hours)\b/],
   ['industrial', /\b(industrial\s?briefs|newsroom|publishing|scout|ghost)\b/],
   ['fitfindr', /\b(fit\s?findr|fashion|outfit|wardrobe|planning loop)\b/],
   ['housing', /\b(rag|housing|retrieval|bm25|chroma(?:db)?|hybrid|citations?|grounding)\b/],
@@ -116,9 +131,9 @@ export function answerByteQuestion(question, previousTopic = '') {
 
 export const tourStops = [
   { title: 'A newsroom run by agents', target: 'project-industrial', text: 'Start with IndustrialBriefs: specialized agents coordinate discovery, writing, enrichment, and publishing.', topic: 'industrial' },
-  { title: 'From application to AWS', target: 'project-train', text: 'Next, the cloud work. Explore the booking interface, related PHP/MySQL application, and AWS delivery.', topic: 'cloud' },
-  { title: 'Answers with a paper trail', target: 'project-housing', text: 'Here’s the retrieval work: semantic search and exact keyword matches, with citations and an evaluation.', topic: 'housing' },
-  { title: 'An agent that knows when to stop', target: 'project-fitfindr', text: 'Finish with FitFindr. Follow the planning loop, shared state, retries, and the early exit when search finds nothing.', topic: 'fitfindr' }
+  { title: 'From meeting to task', target: 'project-meeting', text: 'Check how a person reviews the proposed tasks before any CRM update.', topic: 'meeting' },
+  { title: 'Citations for buyers', target: 'project-oryon', text: 'Follow a procurement question back to the clause that supports the answer.', topic: 'oryon' },
+  { title: 'When similar names confuse search', target: 'project-housing', text: 'See why keyword matching helped keep search results focused on the right apartment complex.', topic: 'housing' }
 ];
 
 export const petReactions = [
