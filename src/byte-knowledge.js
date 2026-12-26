@@ -38,19 +38,19 @@ const topics = {
     actions: [{ label: 'Production agents', target: 'engineering' }, { label: 'Planning & tool coordination', target: 'project-fitfindr', expand: '.project-notes' }]
   },
   llm: {
-    text: 'For LLM engineering, start with GMU Housing: hybrid retrieval, numbered source passages, and a documented evaluation. IndustrialBriefs uses GPT-4o in its writing workflow, while FitFindr uses Groq for styling and captions. Each project gives the model a specific job within a larger application.',
+    text: 'For LLM engineering, start with GMU Housing: hybrid retrieval, numbered source passages, and a documented evaluation. IndustrialBriefs uses OpenAI models in its writing workflow, while FitFindr uses Groq for styling and captions. Each project gives the model a specific job within a larger application.',
     actions: [{ label: 'LLMs & retrieval', target: 'project-housing', expand: '.project-notes' }, { label: 'Agentic publishing', target: 'project-industrial', expand: '.project-notes' }]
   },
   browser: {
     text: 'The AI Agentic Browser combines React and Electron with integrations for GPT, Claude, and Gemini. Its repository describes natural-language navigation, page analysis, and a web demonstration. You’ll find it with the other experiments in the project archive.',
-    actions: [{ label: 'Find the browser project', target: 'projectArchive', expand: 'self' }]
+    actions: [{ label: 'Find the browser project', target: 'project-browser' }]
   },
   about: {
     text: 'Pratik is a software engineer in Fairfax, Virginia. He earned an M.S. in Computer Science at George Mason University. He builds backend systems and AI applications for publishers, admissions staff and procurement teams.',
     actions: [{ label: 'Meet Pratik', target: 'about' }, { label: 'Explore his experience', target: 'experience' }]
   },
   education: {
-    text: 'Pratik earned an M.S. in Computer Science at George Mason University in May 2026 with a 3.74/4.0 GPA. He also has a B.Tech in Computer Engineering, published computer vision research and AWS and Oracle credentials.',
+    text: 'Pratik earned an M.S. in Computer Science at George Mason University in May 2026 with a 3.67/4.0 GPA. He also has a B.Tech in Computer Engineering, published computer vision research and AWS and Oracle credentials.',
     actions: [{ label: 'Education, research & credentials', target: 'about', expand: '.research-details' }]
   },
   experience: {
@@ -62,7 +62,7 @@ const topics = {
     actions: [{ label: 'Explore the toolkit', target: 'toolkit' }, { label: 'See skills in practice', target: 'work' }]
   },
   contact: {
-    text: 'Pratik is open to software engineering opportunities and project conversations. His contact section has email, LinkedIn, and GitHub links. I can point you there; I don’t send messages or book meetings for you.',
+    text: 'Pratik is open to software engineering opportunities and project conversations. His footer links to his email, LinkedIn, GitHub and résumé. I can point you there; I don’t send messages or book meetings for you.',
     actions: [{ label: 'Contact Pratik', target: 'contact' }]
   },
   resume: {

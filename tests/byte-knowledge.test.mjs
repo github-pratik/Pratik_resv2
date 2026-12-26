@@ -75,5 +75,5 @@ test('answers portfolio questions about the featured workflows', () => {
   assert.equal(answerByteQuestion('How did GUTTS save staff hours?').topic, 'gutts');
   assert.equal(answerByteQuestion('Who approves meeting tasks?').topic, 'meeting');
   assert.equal(answerByteQuestion('How does OryonIQ handle contract search?').topic, 'oryon');
-  assert.match(getByteTopic('education').text, /3\.74/);
+  assert.match(getByteTopic('education').text, /3\.67/);
 });

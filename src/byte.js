@@ -87,10 +87,8 @@ function closePanel(restoreFocus = true) {
 function navigateTo(id, expand, moveFocus = true) {
   const target = document.getElementById(id);
   if (!target) return;
-  const archive = target.closest("details.project-archive");
-  if (archive) archive.open = true;
   if (expand) {
-    const detail = expand === 'self' ? target : target.querySelector(expand);
+    const detail = target.querySelector(expand);
     if (detail?.tagName === 'DETAILS') detail.open = true;
   }
   const destination = expand === '.cloud-notes' ? target.querySelector(expand) : target;
